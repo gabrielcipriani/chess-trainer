@@ -4,7 +4,7 @@ A chess opening trainer inspired by [Chessbook](https://www.chessbook.com). Buil
 
 ![CI](https://github.com/gabrielcipriani/chess-trainer/actions/workflows/ci.yml/badge.svg)
 
-**Live demo:** https://chess-trainer-seven-rouge.vercel.app (saving repertoires isn't available in the live demo yet)
+**Live demo:** https://chess-trainer-seven-rouge.vercel.app
 
 ![Screenshot](docs/screenshot.png)
 
@@ -22,7 +22,7 @@ A chess opening trainer inspired by [Chessbook](https://www.chessbook.com). Buil
 
 **Backend:** Python · FastAPI · PostgreSQL · psycopg · Docker Compose
 
-**Infrastructure:** GitHub Actions · Vercel (hosting and a serverless function) · Lichess Opening Explorer API
+**Infrastructure:** GitHub Actions · Vercel (hosting and a serverless function) · Lichess Opening Explorer API · Azure Container Apps (backend) · Azure PostgreSQL (database) · GitHub Container Registry (Docker image)
 
 ## How it works
 
@@ -65,7 +65,6 @@ Tests cover FEN generation, board updates and check detection. CI runs the tests
 - [ ] Repertoire picker (the app currently uses a fixed repertoire)
 - [ ] Save individual changes instead of replacing the whole tree
 - [ ] Move the Lichess proxy into the backend
-- [ ] Containerise the FastAPI backend with Docker Compose
 - [ ] Options menu for changing rating bracket
 - [ ] Spaced-repetition training
 
