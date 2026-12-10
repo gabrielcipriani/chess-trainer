@@ -13,6 +13,7 @@ import { MoveTimeline } from './MoveTimeline.tsx';
 import { getPath, findNode, addMove, removeMove } from './repertoire.ts';
 import { toUci, fromUci } from './uci.ts';
 import { fetchRepertoireTree, saveRepertoireTree } from './repertoireApi.ts';
+import { getOpeningName } from './openingName.ts';
 
 import {
   type Position,
@@ -307,7 +308,13 @@ export function App() {
               : saveStatusMessages[saveStatus]}
           </p>
           <MoveTimeline positions={gameHistory.history} />
-          <div className="opening-name">{openingsByFen[fen]?.name}</div>
+          <div className="opening-name">
+            {getOpeningName(
+              gameHistory.history,
+              gameHistory.currentIndex,
+              openingsByFen,
+            )}
+          </div>
           <CandidateMovesPanel
             moves={visibleMoves}
             draftMoves={draftMoves}
