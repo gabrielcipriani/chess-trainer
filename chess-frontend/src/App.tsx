@@ -307,6 +307,7 @@ export function App() {
               : saveStatusMessages[saveStatus]}
           </p>
           <MoveTimeline positions={gameHistory.history} />
+          <div className="opening-name">{openingsByFen[fen]?.name}</div>
           <CandidateMovesPanel
             moves={visibleMoves}
             draftMoves={draftMoves}
