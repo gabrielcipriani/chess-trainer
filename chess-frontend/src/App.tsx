@@ -13,6 +13,7 @@ import { MoveTimeline } from './MoveTimeline.tsx';
 import { getPath, findNode, addMove, removeMove } from './repertoire.ts';
 import { toUci, fromUci } from './uci.ts';
 import { fetchRepertoireTree, saveRepertoireTree } from './repertoireApi.ts';
+import { getOpeningName } from './openingName.ts';
 
 import {
   type Position,
@@ -21,6 +22,7 @@ import {
   type GameHistory,
   type RepertoireNode,
   type SaveStatus,
+  type ExplorerOpening,
 } from './types.ts';
 import {
   moveSelf,
@@ -68,6 +70,9 @@ export function App() {
   } | null>(null);
   const [draft, setDraft] = useState<RepertoireNode | null>(null);
   const [gameHistory, dispatch] = useReducer(gameReducer, initialGameHistory);
+  const [openingsByFen, setOpeningsByFen] = useState<
+    Record<string, ExplorerOpening | null>
+  >({});
 
   // get latest state from history
   const gameState = gameHistory.history[gameHistory.currentIndex];
@@ -110,6 +115,7 @@ export function App() {
       if (!ignore) {
         setStats({ fen, moves: candidateMoves });
       }
+      setOpeningsByFen((prev) => ({ ...prev, [fen]: response.opening }));
     }
 
     loadStats();
@@ -302,6 +308,13 @@ export function App() {
               : saveStatusMessages[saveStatus]}
           </p>
           <MoveTimeline positions={gameHistory.history} />
+          <div className="opening-name">
+            {getOpeningName(
+              gameHistory.history,
+              gameHistory.currentIndex,
+              openingsByFen,
+            )}
+          </div>
           <CandidateMovesPanel
             moves={visibleMoves}
             draftMoves={draftMoves}
