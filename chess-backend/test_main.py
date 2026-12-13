@@ -116,3 +116,30 @@ def test_save_to_repertoire_that_does_not_exist_fails():
         f"/repertoires/{fake_repertoire_id}/tree", json=EXAMPLE_TREE
     )
     assert save_response.status_code == 404
+
+
+def test_deleting_existing_repertoire():
+    create_response = client.post(
+        "/repertoires", json={"name": "Test", "color": "white"}
+    )
+    assert create_response.status_code == 201
+
+    repertoire_id = create_response.json()["id"]
+    delete_response = client.delete(f"/repertoires/{repertoire_id}")
+
+    assert delete_response.status_code == 204
+
+    load_response = client.get(f"/repertoires/{repertoire_id}/tree")
+    assert load_response.status_code == 404
+
+
+def test_deleting_repertoire_that_does_not_exist_returns_404():
+    create_response = client.post(
+        "/repertoires", json={"name": "Test", "color": "white"}
+    )
+    assert create_response.status_code == 201
+
+    fake_repertoire_id = create_response.json()["id"] + 1
+    delete_response = client.delete(f"/repertoires/{fake_repertoire_id}")
+
+    assert delete_response.status_code == 404

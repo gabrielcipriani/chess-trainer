@@ -60,8 +60,10 @@ def get_tree(repertoire_id: int):
             "SELECT id, parent_id, move FROM nodes WHERE repertoire_id = %s ORDER BY id",
             (repertoire_id,),
         ).fetchall()
+
     if not rows:
         raise HTTPException(status_code=404, detail="Repertoire not found")
+
     nodes_by_id = {}
     for node_id, parent_id, move in rows:
         nodes_by_id[node_id] = {"move": move, "children": []}
@@ -90,8 +92,24 @@ def save_tree(repertoire_id: int, tree: TreeNode):
         existing_repertoire = conn.execute(
             "SELECT id FROM repertoires WHERE id = %s", (repertoire_id,)
         ).fetchone()
+
         if not existing_repertoire:
             raise HTTPException(status_code=404, detail="Repertoire not found")
+
         conn.execute("DELETE FROM nodes WHERE repertoire_id = %s", (repertoire_id,))
         insert_node(conn, repertoire_id, tree, None)
     return tree
+
+
+@app.delete("/repertoires/{repertoire_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_repertoire(repertoire_id: int):
+    with psycopg.connect(DATABASE_URL) as conn:
+        # check if repertoire exists
+        existing_repertoire = conn.execute(
+            "SELECT id FROM repertoires WHERE id = %s", (repertoire_id,)
+        ).fetchone()
+
+        if not existing_repertoire:
+            raise HTTPException(status_code=404, detail="Repertoire not found")
+
+        conn.execute("DELETE FROM repertoires WHERE id = %s", (repertoire_id,))
