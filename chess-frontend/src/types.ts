@@ -90,3 +90,9 @@ export interface RepertoireNode {
 }
 
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
+
+export interface Repertoire {
+  id: number;
+  name: string;
+  color: 'white' | 'black';
+}
