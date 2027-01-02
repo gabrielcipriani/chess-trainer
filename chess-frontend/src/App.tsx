@@ -7,6 +7,11 @@ export function App() {
   if (chosenId === null) {
     return <RepertoireList setChosenId={setChosenId} />;
   } else {
-    return <RepertoireEditor repertoireId={chosenId} />;
+    return (
+      <>
+        <button onClick={() => setChosenId(null)}>Back to list</button>
+        <RepertoireEditor repertoireId={chosenId} />
+      </>
+    );
   }
 }
