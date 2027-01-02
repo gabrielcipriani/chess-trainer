@@ -39,3 +39,21 @@ export async function fetchRepertoires(): Promise<Repertoire[]> {
   const repertoires = await response.json();
   return repertoires;
 }
+
+export async function createRepertoire(
+  name: string,
+  color: 'white' | 'black',
+): Promise<Repertoire> {
+  const url = `${API_URL}/repertoires`;
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, color }),
+    signal: AbortSignal.timeout(10_000),
+  });
+  if (!response.ok) {
+    throw new Error(`Failed to create repertoire: ${response.status}`);
+  }
+  const repertoire = await response.json();
+  return repertoire;
+}
