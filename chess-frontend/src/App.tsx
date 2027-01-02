@@ -14,6 +14,7 @@ import { getPath, findNode, addMove, removeMove } from './repertoire.ts';
 import { toUci, fromUci } from './uci.ts';
 import { fetchRepertoireTree, saveRepertoireTree } from './repertoireApi.ts';
 import { getOpeningName } from './openingName.ts';
+import { RepertoireList } from './RepertoireList.tsx';
 
 import {
   type Position,
@@ -280,6 +281,7 @@ export function App() {
   return (
     <>
       <div className="main">
+        <RepertoireList />
         <div className="game-container">
           <Board
             board={board}
